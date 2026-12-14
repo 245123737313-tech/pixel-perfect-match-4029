@@ -12,13 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AxionRouteImport } from './routes/axion'
+import { Route as BrandRouteImport } from './routes/brand'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IncubatorRouteImport } from './routes/incubator'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as StudioRouteImport } from './routes/studio'
+import { Route as VenturesRouteImport } from './routes/ventures'
+import { Route as ViaHostelRouteImport } from './routes/via-hostel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,6 +37,11 @@ const AboutRoute = AboutRouteImport.update({
 const AxionRoute = AxionRouteImport.update({
   id: '/axion',
   path: '/axion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandRoute = BrandRouteImport.update({
+  id: '/brand',
+  path: '/brand',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConnectRoute = ConnectRouteImport.update({
@@ -55,6 +64,11 @@ const JournalRoute = JournalRouteImport.update({
   path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProcessRoute = ProcessRouteImport.update({
+  id: '/process',
+  path: '/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -70,43 +84,65 @@ const StudioRoute = StudioRouteImport.update({
   path: '/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VenturesRoute = VenturesRouteImport.update({
+  id: '/ventures',
+  path: '/ventures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ViaHostelRoute = ViaHostelRouteImport.update({
+  id: '/via-hostel',
+  path: '/via-hostel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/axion': typeof AxionRoute
+  '/brand': typeof BrandRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
   '/incubator': typeof IncubatorRoute
   '/journal': typeof JournalRoute
+  '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
+  '/ventures': typeof VenturesRoute
+  '/via-hostel': typeof ViaHostelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/axion': typeof AxionRoute
+  '/brand': typeof BrandRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
   '/incubator': typeof IncubatorRoute
   '/journal': typeof JournalRoute
+  '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
+  '/ventures': typeof VenturesRoute
+  '/via-hostel': typeof ViaHostelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/axion': typeof AxionRoute
+  '/brand': typeof BrandRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
   '/incubator': typeof IncubatorRoute
   '/journal': typeof JournalRoute
+  '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
+  '/ventures': typeof VenturesRoute
+  '/via-hostel': typeof ViaHostelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,50 +150,66 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/axion'
+    | '/brand'
     | '/connect'
     | '/contact'
     | '/incubator'
     | '/journal'
+    | '/process'
     | '/projects'
     | '/services'
     | '/studio'
+    | '/ventures'
+    | '/via-hostel'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/axion'
+    | '/brand'
     | '/connect'
     | '/contact'
     | '/incubator'
     | '/journal'
+    | '/process'
     | '/projects'
     | '/services'
     | '/studio'
+    | '/ventures'
+    | '/via-hostel'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/axion'
+    | '/brand'
     | '/connect'
     | '/contact'
     | '/incubator'
     | '/journal'
+    | '/process'
     | '/projects'
     | '/services'
     | '/studio'
+    | '/ventures'
+    | '/via-hostel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AxionRoute: typeof AxionRoute
+  BrandRoute: typeof BrandRoute
   ConnectRoute: typeof ConnectRoute
   ContactRoute: typeof ContactRoute
   IncubatorRoute: typeof IncubatorRoute
   JournalRoute: typeof JournalRoute
+  ProcessRoute: typeof ProcessRoute
   ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
   StudioRoute: typeof StudioRoute
+  VenturesRoute: typeof VenturesRoute
+  ViaHostelRoute: typeof ViaHostelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -181,6 +233,13 @@ declare module '@tanstack/react-router' {
       path: '/axion'
       fullPath: '/axion'
       preLoaderRoute: typeof AxionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brand': {
+      id: '/brand'
+      path: '/brand'
+      fullPath: '/brand'
+      preLoaderRoute: typeof BrandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/connect': {
@@ -211,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/process': {
+      id: '/process'
+      path: '/process'
+      fullPath: '/process'
+      preLoaderRoute: typeof ProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -232,6 +298,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ventures': {
+      id: '/ventures'
+      path: '/ventures'
+      fullPath: '/ventures'
+      preLoaderRoute: typeof VenturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/via-hostel': {
+      id: '/via-hostel'
+      path: '/via-hostel'
+      fullPath: '/via-hostel'
+      preLoaderRoute: typeof ViaHostelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -239,13 +319,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AxionRoute: AxionRoute,
+  BrandRoute: BrandRoute,
   ConnectRoute: ConnectRoute,
   ContactRoute: ContactRoute,
   IncubatorRoute: IncubatorRoute,
   JournalRoute: JournalRoute,
+  ProcessRoute: ProcessRoute,
   ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
   StudioRoute: StudioRoute,
+  VenturesRoute: VenturesRoute,
+  ViaHostelRoute: ViaHostelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

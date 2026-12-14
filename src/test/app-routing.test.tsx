@@ -18,6 +18,10 @@ describe("App routing", () => {
   it.each([
     "/studio",
     "/projects",
+    "/ventures",
+    "/via-hostel",
+    "/process",
+    "/brand",
     "/journal",
     "/connect",
     "/services",
@@ -29,7 +33,6 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     const matches = router.matchRoutes(path);
-
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(matches.at(-1)?.routeId).toBe(path);
   });
 });
